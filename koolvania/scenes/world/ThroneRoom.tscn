@@ -1,0 +1,77 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/Player.tscn" id="1"]
+[ext_resource type="PackedScene" path="res://scenes/BossKnight.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://scenes/ui/HUD.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://scenes/ui/MapUI.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://scenes/ui/PauseMenu.tscn" id="5"]
+[ext_resource type="PackedScene" path="res://scenes/ui/CharacterMenu.tscn" id="6"]
+[ext_resource type="Script" path="res://scripts/world/WorldController.gd" id="7"]
+[ext_resource type="Script" path="res://scripts/world/Door.gd" id="8"]
+
+[sub_resource type="RectangleShape2D" id="1"]
+size = Vector2(1000, 40)
+
+[sub_resource type="RectangleShape2D" id="2"]
+size = Vector2(40, 120)
+
+[node name="ThroneRoom" type="Node2D"]
+script = ExtResource("7")
+room_id = "ThroneRoom"
+player_path = NodePath("Player")
+default_spawn_marker = NodePath("SpawnDefault")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -200.0
+offset_top = -100.0
+offset_right = 1300.0
+offset_bottom = 700.0
+color = Color(0.16, 0.08, 0.12, 1)
+
+[node name="SpawnDefault" type="Marker2D" parent="."]
+position = Vector2(160, 360)
+
+[node name="SpawnFromCrossroads" type="Marker2D" parent="."]
+position = Vector2(120, 360)
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(120, 360)
+groups = ["player"]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="GroundShape" type="CollisionShape2D" parent="Ground"]
+position = Vector2(480, 440)
+shape = SubResource("1")
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+
+[node name="LeftWallShape" type="CollisionShape2D" parent="LeftWall"]
+position = Vector2(-20, 360)
+shape = SubResource("2")
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+
+[node name="RightWallShape" type="CollisionShape2D" parent="RightWall"]
+position = Vector2(980, 360)
+shape = SubResource("2")
+
+[node name="BossKnight" parent="." instance=ExtResource("2")]
+position = Vector2(680, 360)
+
+[node name="BackDoor" type="Area2D" parent="."]
+position = Vector2(40, 380)
+script = ExtResource("8")
+target_scene = "res://scenes/world/Crossroads.tscn"
+target_spawn_node = "SpawnFromBoss"
+
+[node name="BackDoorShape" type="CollisionShape2D" parent="BackDoor"]
+shape = SubResource("2")
+
+[node name="HUD" parent="." instance=ExtResource("3")]
+
+[node name="MapUI" parent="." instance=ExtResource("4")]
+
+[node name="PauseMenu" parent="." instance=ExtResource("5")]
+
+[node name="CharacterMenu" parent="." instance=ExtResource("6")]

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WeaponResource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/WeaponResource.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+weapon_id = 1
+weapon_name = "Nail"
+damage = 1
+cooldown = 0.18
+range = 42.0
+knockback = 115.0
+is_projectile = false
+mana_cost = 0
+projectile_speed = 0.0
+icon_color = Color(0.85, 0.85, 0.9, 1)
